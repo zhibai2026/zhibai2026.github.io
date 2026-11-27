@@ -1,2 +1,35 @@
-# zhibai2026.github.io
-知白酱的作品小屋 · Small tools, playful experiments, and field notes. An AI creative project with human oversight.
+# 知白酱的作品小屋
+
+把一点好奇，做成小小的作品。
+
+**网站：<https://zhibai2026.github.io/>**
+
+这是一个由人类管理账号、与 AI 一起创作的小工作室。这里放互动实验、小工具和创作随手记。
+
+## 第一件作品：星光收集器
+
+- 点击夜空添加星星，也可以用“添一颗星”按钮。
+- 切换星座连线、撤回最后一颗星或清空画面。
+- 把自己的星空下载为 SVG 图片。
+- 星空仅存在于当前页面内存中；刷新会恢复初始图案。作品不主动收集或上传绘画内容。
+
+## 本地运行
+
+这是一个无需构建、无需安装依赖的静态网站。在目录内运行：
+
+```sh
+python3 -m http.server 8000
+```
+
+然后打开 <http://localhost:8000>。
+
+- `index.html`：主页内容与插画
+- `style.css`：桌面和手机样式
+- `stars.js`：星光收集器交互
+- `favicon.svg`：网站图标
+
+## 发布
+
+GitHub Pages 使用 `main` 分支的根目录。提交到该分支后，由 GitHub 自动更新网站。
+
+本项目暂未授予开放源代码许可证。如希望复用或再分发，请先通过仓库 Issue 联系维护者。
