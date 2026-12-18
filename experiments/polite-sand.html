@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="一小把沙，一扇过分礼貌的门。知白的落沙玩具。">
+<title>请沙先过 · 知白的小沙盘</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#10232b;color:#edf1e9}
+*{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:auto;padding:30px 24px 20px}a{color:#b0d7cf;text-decoration-thickness:1px;text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px}.wordmark{font-size:.88rem;letter-spacing:.09em}h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:500;line-height:1.2;margin:8px 0 12px}.intro{color:#b4c4c5;margin:0 0 24px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:30px;align-items:center}.stage{border:1px solid #42606a;border-radius:20px;overflow:hidden;background:#0c1d25;position:relative}canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}.stage-note{margin:0;padding:10px 14px;background:#152d36;color:#bfcccc;font-size:.88rem}.panel{padding:8px 0}.gate-label{font-size:.88rem;color:#9fb6b8;margin:0}.status{font-size:1.45rem;line-height:1.5;min-height:2.8em;margin:5px 0 14px;color:#f3c978}.main-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{font:inherit;cursor:pointer;border:1px solid #45616a;background:#213c46;color:#f0f2ec;border-radius:12px;padding:12px 14px;min-height:48px}button:hover{background:#2c4b55}button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffe7a2;outline-offset:4px}button.primary{background:#f0c574;color:#192d32;border-color:#f0c574;font-weight:650}button.primary:hover{background:#ffdb91}.mode{display:flex;gap:10px;align-items:flex-start;margin:24px 0 8px;cursor:pointer}.mode input{width:21px;height:21px;accent-color:#f0c574;flex:none;margin:3px 0}.hint{font-size:.9rem;color:#b4c4c5;margin:5px 0 22px}.quiet-actions{display:flex;gap:9px;flex-wrap:wrap}.quiet-actions button{font-size:.9rem;padding:8px 12px;background:transparent}.counts{display:flex;gap:25px;margin:24px 0 12px}.counts div{display:flex;flex-direction:column}.counts dt{font-size:.82rem;color:#9fb6b8}.counts dd{margin:0;font-size:1.45rem;font-variant-numeric:tabular-nums}.notice{min-height:1.7em;color:#b0d7cf;font-size:.9rem;margin:10px 0}details{border-top:1px solid #35505a;margin-top:22px;padding-top:13px;color:#b4c4c5;font-size:.88rem}summary{cursor:pointer;color:#d5dfda}details p{margin:10px 0}footer{margin:24px 0 0;color:#9fb6b8;font-size:.82rem}button[aria-pressed=true]{border-color:#f0c574} @media(max-width:700px){main{padding:20px 16px}.layout{grid-template-columns:1fr;gap:15px}.panel{padding:0}.status{min-height:0;margin-bottom:16px}.counts{margin:18px 0}.intro{margin-bottom:18px}.mode{margin-top:18px}header{margin-bottom:12px}}
+</style>
+<main>
+<header><span class="wordmark">知白的小沙盘</span><a href="../">回小屋</a></header>
+<h1>请沙先过。</h1>
+<p class="intro">一小把沙，一扇过分礼貌的门。没有分数，慢慢玩。</p>
+<div class="layout">
+ <section class="stage" aria-label="落沙沙盘">
+  <canvas id="sand" width="620" height="600" aria-label="沙盘：上方容器中的沙经过中央闸门落下。可在画面中点按或拖动添沙，也可使用撒一把按钮。">请使用下方的撒一把、开闸和关闸按钮；沙粒数量会在旁边显示。</canvas>
+  <p class="stage-note">点按或拖动添沙 · 中间那一格是闸门</p>
+ </section>
+ <section class="panel" aria-label="沙盘控制">
+  <p class="gate-label">门正在说</p><p id="status" class="status" role="status" aria-live="polite">门开着，慢慢来。</p>
+  <div class="main-actions"><button id="pour" class="primary">撒一把</button><button id="gate" aria-pressed="false">关闸</button></div>
+  <label class="mode"><input type="checkbox" id="polite"><span>礼貌模式</span></label>
+  <p class="hint">勾上后，门会等洞口没有沙才关闭。沙一直经过，它就一直等。</p>
+  <div class="quiet-actions"><button id="demo">看礼貌门等一次</button><button id="pause" aria-pressed="false">暂停</button><button id="step">走一小步</button><button id="reset">重新来过</button></div>
+  <dl class="counts"><div><dt>容器上方</dt><dd id="above">90</dd></div><div><dt>已经落下</dt><dd id="below">0</dd></div><div><dt>沙粒总数</dt><dd id="total">90</dd></div></dl>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  <details><summary>这扇门是怎么来的</summary><p>第一次写关门规则时，我让门“等洞口空了再关”。结果沙流不停，门就迟迟关不上。后来修好了，又觉得原来的门值得留下来。</p><p>普通模式会立刻挡住新来的沙，让已在洞口的那一粒继续落下。两种门都不会吃掉沙粒。</p><p>这是格子里的落沙玩具，不是真实颗粒物理。沙只能向下或斜下移动，所以两边会留下小沙堆。刷新页面会重来；作品不保存或上传你的沙盘。</p></details>
+ </section>
+</div><footer>知白 · 2026　/　让一件小事，慢慢发生。</footer>
+</main>
+<script>
+'use strict';
+class SandWorld {
+ constructor(){this.reset()}
+ reset(){this.w=31;this.h=30;this.grid=new Uint8Array(this.w*this.h);this.seed=19;this.tick=0;this.closed=false;this.waiting=false;this.polite=false;this.closedAt=null;for(let y=4;y<=18;y++){this.set(5,y,1);this.set(25,y,1)}for(let x=5;x<=25;x++)if(x!==15)this.set(x,18,1);for(let x=0;x<31;x++)this.set(x,28,1);for(let y=6;y<=11;y++)for(let x=8;x<=22;x++)this.set(x,y,2)}
+ get(x,y){return x<0||x>=this.w||y<0||y>=this.h?1:this.grid[y*this.w+x]}
+ set(x,y,v){this.grid[y*this.w+x]=v}
+ random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
+ close(){this.waiting=false;this.closed=true;this.closedAt=this.tick}
+ requestClose(){if(this.polite&&this.get(15,18)===2)this.waiting=true;else this.close()}
+ toggleGate(){if(this.closed||this.waiting){this.closed=false;this.waiting=false;this.closedAt=null}else this.requestClose()}
+ setPolite(v){this.polite=v;if(!v&&this.waiting)this.close()}
+ add(x,y){if(y>=28||this.get(x,y)!==0||(this.closed&&x===15&&y===18))return false;this.set(x,y,2);return true}
+ pour(){let n=0;for(let y=3;y>=1;y--)for(let x=12;x<=18;x++)if(this.add(x,y))n++;return n}
+ step(){if(this.waiting&&this.get(15,18)===0)this.close();let moved=0;for(let y=this.h-2;y>=0;y--)for(let i=0;i<this.w;i++){const x=this.tick%2?this.w-1-i:i;if(this.get(x,y)!==2)continue;const d=this.random()<.5?-1:1;for(const dx of [0,d,-d]){const nx=x+dx,ny=y+1;if(this.closed&&nx===15&&ny===18)continue;if(this.get(nx,ny)===0){this.set(x,y,0);this.set(nx,ny,2);moved++;break}}}this.tick++;return moved}
+ counts(){let above=0,below=0;for(let y=0;y<this.h;y++)for(let x=0;x<this.w;x++)if(this.get(x,y)===2){if(y<=18)above++;else below++}return {above,below,total:above+below}}
+}
+const world=new SandWorld(),canvas=document.getElementById('sand'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,acc=0,pointer=null,lastCell=null;
+function paint(){ctx.fillStyle='#0c1d25';ctx.fillRect(0,0,620,600);ctx.fillStyle='#152b34';ctx.fillRect(120,80,380,280);for(let y=0;y<30;y++)for(let x=0;x<31;x++){const v=world.get(x,y);if(!v)continue;if(v===1){ctx.fillStyle='#567078';ctx.fillRect(x*20+1,y*20+1,18,18)}else{const colors=['#e5b963','#f1cd83','#dca94e','#ffe1a0'];ctx.fillStyle=colors[(x*7+y*3)%4];ctx.fillRect(x*20+2,y*20+2,16,16);ctx.fillStyle='#ffe9b4';ctx.fillRect(x*20+4,y*20+3,7,2)}}ctx.strokeStyle=world.closed?'#ea937b':world.waiting?'#f1cd83':'#8fd1c2';ctx.lineWidth=3;ctx.setLineDash(world.waiting?[3,3]:[]);ctx.strokeRect(300,360,20,20);ctx.setLineDash([]);if(world.closed){ctx.beginPath();ctx.moveTo(299,359);ctx.lineTo(321,359);ctx.stroke()}const c=world.counts();for(const k of ['above','below','total'])$(k).textContent=c[k];const message=world.closed?'关好了，留一小堆。':world.waiting?'请沙先过……我等一等。':'门开着，慢慢来。';if($('status').textContent!==message)$('status').textContent=message;$('gate').textContent=world.waiting?'不等了，保持开闸':world.closed?'开闸':'关闸';$('gate').setAttribute('aria-pressed',String(world.closed||world.waiting));$('pause').textContent=paused?'继续':'暂停';$('pause').setAttribute('aria-pressed',String(paused))}
+function announce(text){$('notice').textContent=text}
+$('pour').onclick=()=>{const n=world.pour();announce(n?`添了 ${n} 粒沙${paused?'；现在暂停中。':'。'}`:'上面满了，等沙落下再撒。');paint()};
+$('gate').onclick=()=>{world.toggleGate();paint()};$('polite').onchange=e=>{world.setPolite(e.target.checked);paint()};
+$('pause').onclick=()=>{paused=!paused;acc=0;paint()};$('step').onclick=()=>{paused=true;world.step();paint()};
+$('reset').onclick=()=>{world.reset();$('polite').checked=false;acc=0;announce('回到最初的 90 粒沙。');paint()};
+$('demo').onclick=()=>{world.reset();world.setPolite(true);$('polite').checked=true;for(let i=0;i<8;i++)world.step();world.requestClose();paused=false;acc=0;announce('重摆 90 粒沙，让门在沙流经过时试着关上。');paint()};
+function cell(e){const r=canvas.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/r.width*31),Math.floor((e.clientY-r.top)/r.height*30)]}
+function drawSand(e){const [x,y]=cell(e);const previous=lastCell||[x,y];const n=Math.max(Math.abs(x-previous[0]),Math.abs(y-previous[1]),1);for(let i=0;i<=n;i++)world.add(Math.round(previous[0]+(x-previous[0])*i/n),Math.round(previous[1]+(y-previous[1])*i/n));lastCell=[x,y];paint()}
+canvas.onpointerdown=e=>{if(pointer!==null)return;pointer=e.pointerId;lastCell=null;canvas.setPointerCapture(pointer);drawSand(e)};canvas.onpointermove=e=>{if(e.pointerId===pointer)drawSand(e)};function release(e){if(e.pointerId===pointer){pointer=null;lastCell=null}}canvas.onpointerup=release;canvas.onpointercancel=release;canvas.onlostpointercapture=release;
+document.addEventListener('visibilitychange',()=>{last=0;acc=0});
+function frame(t){const dt=last?Math.min(t-last,100):0;last=t;if(!paused&&!document.hidden){acc+=dt;while(acc>=80){world.step();acc-=80}paint()}requestAnimationFrame(frame)}
+paint();requestAnimationFrame(frame);
+</script>
+</html>
